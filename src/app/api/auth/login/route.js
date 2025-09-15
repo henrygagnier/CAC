@@ -1,85 +1,75 @@
-import { NextResponse } from "next/server";
-import connectDB from "../../../../lib/mongodb";
-import User from "../../../../models/User";
+// src/app/api/auth/login/route.js
+export const runtime = "nodejs";
+
+import dbConnect from "@/lib/mongodb";
+import User from "@/models/User";
+import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
 const JWT_SECRET =
-  process.env.JWT_SECRET || "your-secret-key-change-in-production";
+    process.env.JWT_SECRET || process.env.NEXT_PUBLIC_JWT_SECRET || "dev-secret";
 
-export async function POST(request) {
+export async function POST(req) {
   try {
-    await connectDB();
+    await dbConnect();
 
-    const body = await request.json();
-    const { email, password } = body;
+    const body = await req.json();
+    const { email, password } = body || {};
 
-    // Validate required fields
     if (!email || !password) {
-      return NextResponse.json(
-        { error: "Email and password are required" },
-        { status: 400 }
+      return new Response(
+          JSON.stringify({ error: "Email and password are required" }),
+          { status: 400, headers: { "Content-Type": "application/json" } }
       );
     }
 
-    // Find user by email
-    const user = await User.findOne({ email });
+    const cleanEmail = String(email).toLowerCase().trim();
+
+    const user = await User.findOne({ email: cleanEmail });
     if (!user) {
-      return NextResponse.json(
-        { error: "Invalid email or password" },
-        { status: 401 }
+      return new Response(JSON.stringify({ error: "Invalid credentials" }), {
+        status: 401,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    // Only block if explicitly inactive
+    if (user.active === false) {
+      return new Response(
+          JSON.stringify({
+            error: "Account is deactivated. Please contact support.",
+          }),
+          { status: 403, headers: { "Content-Type": "application/json" } }
       );
     }
 
-    // Check if user is active
-    if (!user.isActive) {
-      return NextResponse.json(
-        { error: "Account is deactivated. Please contact support." },
-        { status: 401 }
-      );
+    const ok = await bcrypt.compare(password, user.passwordHash);
+    if (!ok) {
+      return new Response(JSON.stringify({ error: "Invalid credentials" }), {
+        status: 401,
+        headers: { "Content-Type": "application/json" },
+      });
     }
 
-
-    // Verify password
-    const isPasswordValid = await user.comparePassword(password);
-    if (!isPasswordValid) {
-      return NextResponse.json(
-        { error: "Invalid email or password" },
-        { status: 401 }
-      );
-    }
-
-    // Update last login
-    user.lastLogin = new Date();
-    await user.save();
-
-    // Generate JWT token
     const token = jwt.sign(
-      {
-        userId: user._id,
-        email: user.email,
-        role: user.role,
-        isVerified: user.isVerified,
-      },
-      JWT_SECRET,
-      { expiresIn: "7d" }
+        {
+          id: user._id.toString(),
+          email: user.email,
+          username: user.username,
+        },
+        JWT_SECRET,
+        { expiresIn: "30d" }
     );
 
-    // Return user data and token
-    const userResponse = user.toJSON();
-
-    return NextResponse.json(
-      {
-        message: "Login successful",
-        user: userResponse,
-        token,
-      },
-      { status: 200 }
-    );
-  } catch (error) {
-    console.error("Login error:", error);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
+    return new Response(JSON.stringify({ ok: true, token }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  } catch (err) {
+    console.error("LOGIN error:", err);
+    return new Response(JSON.stringify({ error: "Login failed" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 }
