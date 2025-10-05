@@ -50,6 +50,7 @@ export async function POST(req) {
         // Guardrail: if using user data, require at least some signals; otherwise allow userDescription path
         const hasAnySignals = litterHotspots.length + noiseComplaints.length + pollutionNotes.length > 0;
         if (useUserData && !hasAnySignals && !userDescription) {
+            
             return new Response(
                 JSON.stringify({
                     error: "No community data found for this account. Add reports, or uncheck 'Use my data' and provide a description.",
