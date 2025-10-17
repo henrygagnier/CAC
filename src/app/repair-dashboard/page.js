@@ -1,11 +1,22 @@
-import RepairReportForm from "../../components/RepairReportForm";
-import RepairHeatMap from "../../components/RepairHeatMap";
-import RepairReportsList from "../../components/RepairReportsList";
+"use client"
+
+import dynamic from "next/dynamic";
+
+const RepairReportForm = dynamic(
+  () => import("../../components/RepairReportForm"),
+  { ssr: false }
+);
+const RepairHeatMap = dynamic(() => import("../../components/RepairHeatMap"), {
+  ssr: false,
+});
+const RepairReportsList = dynamic(
+  () => import("../../components/RepairReportsList"),
+  { ssr: false }
+);
 
 export default function RepairDashboard() {
   return (
     <div className="container mx-auto p-4">
-      
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold text-gray-800 mb-2">
           Neighborhood Repair AI
