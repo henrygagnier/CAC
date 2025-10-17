@@ -86,7 +86,7 @@ export default function RepairReportForm() {
 
   return (
     <div className="mx-auto bg-white p-8 rounded-2xl border border-gray-200">
-      <h2 className="text-3xl font-semibold tracking-tight text-gray-900 mb-6">
+      <h2 className="text-2xl font-semibold mb-8 text-gray-800">
         Report a Repair Issue
       </h2>
 
