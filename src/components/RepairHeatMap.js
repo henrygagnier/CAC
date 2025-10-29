@@ -20,7 +20,7 @@ function FitBounds({ points }) {
   return null;
 }
 
-export default function RepairHeatmap() {
+export default function RepairHeatmap({ showTitle = true, bare = false }) {
   const [heatmapData, setHeatmapData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [mapCenter, setMapCenter] = useState([40.7128, -74.006]); // fallback NYC
@@ -66,13 +66,15 @@ export default function RepairHeatmap() {
     item.heat || 1,
   ]);
 
-  return (
-    <div className="border border-gray-200 bg-white p-8 rounded-2xl">
-      <h3 className="text-xl font-semibold text-gray-800 mb-6">
-        Repair Heatmap
-      </h3>
+  const inner = (
+    <>
+      {showTitle && (
+        <h3 className="text-xl font-semibold text-gray-800 mb-6">
+          Repair Heatmap
+        </h3>
+      )}
 
-      <div className="h-[500px] w-full rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
+      <div className="h-[500px] w-full rounded-xl overflow-hidden border border-gray-200 bg-white z-0">
         <MapContainer
           center={mapCenter}
           zoom={12}
@@ -144,6 +146,10 @@ export default function RepairHeatmap() {
           No repair data available yet. Reports will appear here once submitted.
         </div>
       )}
-    </div>
+    </>
   );
+
+  if (bare) return inner;
+
+  return <div className="border border-gray-200 bg-white p-8 rounded-2xl">{inner}</div>;
 }

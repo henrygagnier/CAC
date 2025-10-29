@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-export default function RepairReportsList() {
+export default function RepairReportsList({ showTitle = true, bare = false }) {
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -30,17 +30,19 @@ export default function RepairReportsList() {
     );
   }
 
-  return (
-    <div className="border border-gray-200 bg-white p-8 rounded-2xl">
-      <h3 className="text-xl font-semibold text-gray-800 mb-6">
-        Recent Repair Reports
-      </h3>
+  const inner = (
+    <>
+      {showTitle && (
+        <h3 className="text-xl font-semibold text-gray-800 mb-6">
+          Recent Repair Reports
+        </h3>
+      )}
 
       <div className="space-y-6">
         {reports.map((report) => (
           <div
             key={report._id}
-            className="border border-gray-200 rounded-xl p-4 bg-gray-50"
+            className="border border-gray-200 rounded-xl p-4 bg-white"
           >
             {report.image?.data && (
               <img
@@ -99,6 +101,10 @@ export default function RepairReportsList() {
           </div>
         )}
       </div>
-    </div>
+    </>
   );
+
+  if (bare) return inner;
+
+  return <div className="border border-gray-200 bg-white p-8 rounded-2xl">{inner}</div>;
 }

@@ -12,7 +12,7 @@ const CurrentLocation = dynamic(
   { ssr: false }
 );
 
-export default function RepairReportForm() {
+export default function RepairReportForm({ showTitle = true, bare = false }) {
   const [formData, setFormData] = useState({
     description: "",
     category: "sidewalk",
@@ -72,7 +72,8 @@ export default function RepairReportForm() {
         setSelectedImage(null);
         setImagePreview(null);
         setSelectedLocation(null);
-        document.getElementById("image-upload").value = "";
+        const el = document.getElementById("image-upload");
+        if (el) el.value = "";
       } else {
         alert("Error submitting report: " + result.error);
       }
@@ -84,11 +85,13 @@ export default function RepairReportForm() {
     }
   };
 
-  return (
-    <div className="mx-auto bg-white p-8 rounded-2xl border border-gray-200">
-      <h2 className="text-2xl font-semibold mb-8 text-gray-800">
-        Report a Repair Issue
-      </h2>
+  const inner = (
+    <>
+      {showTitle && (
+        <h2 className="text-2xl font-semibold mb-8 text-gray-800">
+          Report a Repair Issue
+        </h2>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-8">
         <div className="grid md:grid-cols-2 gap-8">
@@ -108,7 +111,7 @@ export default function RepairReportForm() {
                 required
               />
               {imagePreview && (
-                <div className="mt-3 border border-gray-200 rounded-lg overflow-hidden">
+                <div className="mt-3 border border-gray-200 rounded-lg overflow-hidden bg-white">
                   <img
                     src={imagePreview}
                     alt="Preview"
@@ -128,7 +131,7 @@ export default function RepairReportForm() {
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, category: e.target.value }))
                 }
-                className="w-full p-2 border border-gray-200 rounded-lg bg-gray-50 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full p-2 border border-gray-200 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 required
               >
                 <option value="sidewalk">Broken Sidewalk</option>
@@ -161,14 +164,14 @@ export default function RepairReportForm() {
 
           {/* Right Column - Map */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-gray-700 mb-2 z-[-1]">
               Select Location on Map *
             </label>
             <p className="text-sm text-gray-500 mb-3">
               Click on the map to pinpoint the exact issue location
             </p>
 
-            <div className="border border-gray-200 rounded-xl overflow-hidden bg-gray-50">
+            <div className="border border-gray-200 rounded-xl overflow-hidden bg-white">
               <MapComponent
                 center={currentLocation || [40.7128, -74.006]}
                 zoom={13}
@@ -177,20 +180,6 @@ export default function RepairReportForm() {
                 <LocationPicker onLocationSelect={handleLocationSelect} />
               </MapComponent>
             </div>
-
-            {/*selectedLocation ? (
-              <div className="mt-3 p-3 border border-green-200 bg-green-50 rounded-lg text-sm text-green-800">
-                <strong>Selected Location:</strong>
-                <br />
-                Latitude: {selectedLocation.lat.toFixed(6)}
-                <br />
-                Longitude: {selectedLocation.lng.toFixed(6)}
-              </div>
-            ) : (
-              <div className="mt-3 p-3 border border-yellow-200 bg-yellow-50 rounded-lg text-sm text-yellow-800">
-                Click on the map to select a location
-              </div>
-            )*/}
           </div>
         </div>
 
@@ -202,6 +191,14 @@ export default function RepairReportForm() {
           {isSubmitting ? "Processing..." : "Submit Repair Report"}
         </button>
       </form>
+    </>
+  );
+
+  if (bare) return inner;
+
+  return (
+    <div className="mx-auto bg-white p-8 rounded-2xl border border-gray-200">
+      {inner}
     </div>
   );
 }
