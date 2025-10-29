@@ -80,7 +80,6 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-600 hover:text-gray-800">
                 <a href="https://github.com/henrygagnier/CAC" className="text-gray-300 hover:text-white">
                   GitHub
                 </a>
