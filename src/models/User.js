@@ -1,4 +1,3 @@
-// src/models/User.js
 import mongoose from "mongoose";
 
 const UserSchema = new mongoose.Schema(
@@ -20,15 +19,13 @@ const UserSchema = new mongoose.Schema(
             type: String,
             required: true,
         },
-        // optional, set on registration if the user allows geolocation
         location: {
-            lat: { type: Number },
-            lng: { type: Number },
-            updatedAt: { type: Date },
+            lat: Number,
+            lng: Number,
         },
-        active: { type: Boolean, default: true },
-        // location, etc.
-    }, { timestamps: true });
+    },
+    { timestamps: true }
+);
 
-// Note: rely on `unique: true` for indexes; don't call schema.index(...) again.
+// Reuse existing model if already compiled (Next.js hot reload)
 export default mongoose.models.User || mongoose.model("User", UserSchema);

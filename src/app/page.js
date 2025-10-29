@@ -109,76 +109,58 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Header */}
-      <header className="border-b border-border bg-white sticky top-0 z-50">
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="bg-[#E0CFFC] p-2 rounded-lg">
-                <Sparkles className="w-6 h-6 text-[#7C3AED]" />
-              </div>
-              <div>
-                <h1>Neighborhood Repair AI</h1>
-                <p className="text-muted-foreground">
-                  Community-powered infrastructure monitoring
-                </p>
-              </div>
-            </div>
-            <Button variant="outline">
-              <MapPin className="w-4 h-4 mr-2" />
-              Rochester, NY
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <div className="container mx-auto px-6 py-8">
-        {/* Stats */}
-        <div className="mb-8">
-          <StatsPanel {...stats} />
+      <div className="min-h-screen flex flex-col bg-gray-50">
+        {/* Animated gradient backdrop */}
+        <div className="pointer-events-none fixed inset-0 -z-10">
+          <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_0%,rgba(99,102,241,0.25),transparent_60%),radial-gradient(50%_50%_at_0%_100%,rgba(168,85,247,0.25),transparent_60%),radial-gradient(50%_50%_at_100%_100%,rgba(59,130,246,0.25),transparent_60%)] animate-[pulse_9s_ease-in-out_infinite]" />
         </div>
 
-        {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Left Column - Report Submission */}
-          <div className="space-y-6">
-            <Card className="p-6 bg-white border">
-              <div className="space-y-6">
-                <div>
-                  <h2>Report an Issue</h2>
-                  <p className="text-muted-foreground mt-1">
-                    AI will automatically categorize and prioritize your report
-                  </p>
-                </div>
+        <Navbar />
 
-                <PhotoUploadZone onPhotoUpload={handlePhotoUpload} />
+        <main className="flex-grow pt-16">
+          {/* Hero Section */}
+          <section className="relative text-white">
+            <div className="absolute inset-0 bg-gradient-to-r from-indigo-700 via-violet-600 to-fuchsia-600" />
+            <div className="relative py-20">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                  <div className="transition-all duration-500 ease-out translate-y-0 hover:-translate-y-1">
+                    <h1 className="text-4xl md:text-5xl font-bold leading-tight drop-shadow-sm">
+                      Turn Local Data Into Real Community Change
+                    </h1>
+                    <p className="mt-4 text-xl/8 text-indigo-100">
+                      CivicAI Action Hub empowers students to transform community
+                      data into actionable projects, and repair requests. We want to provide change with an ever-updating app.
+                    </p>
+                    <div className="mt-8 flex flex-col sm:flex-row gap-4">
+                      <Link
+                          href="/micro-projects"
+                          className="inline-flex items-center justify-center bg-white text-indigo-700 px-6 py-3 rounded-xl font-semibold shadow hover:shadow-lg transition-all hover:-translate-y-0.5"
+                      >
+                        Get Started Now
+                        <span className="ml-2">→</span>
+                      </Link>
+                      <Link
+                          href="/micro-projects"
+                          className="inline-flex items-center justify-center border-2 border-white text-white px-6 py-3 rounded-xl font-semibold hover:bg-white hover:text-indigo-700 transition-all hover:-translate-y-0.5"
+                      >
+                        View Demo
+                      </Link>
+                    </div>
+                  </div>
 
-                <CategorySelector
-                  selectedCategory={selectedCategory}
-                  onSelectCategory={setSelectedCategory}
-                />
-
-                <div className="space-y-3">
-                  <label htmlFor="location">Location</label>
-                  <Input
-                    id="location"
-                    placeholder="e.g., Main St & 5th Ave"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    className="bg-input-background"
-                  />
-                </div>
-
-                <div className="space-y-3">
-                  <label htmlFor="description">Description (Optional)</label>
-                  <Textarea
-                    id="description"
-                    placeholder="Additional details about the issue..."
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    className="bg-input-background min-h-24"
-                  />
+                  <div className="flex justify-center">
+                    <div className="bg-white/20 p-6 rounded-2xl backdrop-blur-sm shadow-lg ring-1 ring-white/30 transition-all duration-500 hover:scale-[1.02]">
+                      <div className="bg-white/10 p-4 rounded-xl border border-white/20">
+                        <div className="h-64 flex items-center justify-center">
+                          <div className="text-center">
+                            <div className="text-5xl mb-4 animate-bounce">📊</div>
+                            <p className="text-lg">AI-Powered Community Insights</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <Button
@@ -214,50 +196,43 @@ export default function App() {
                   neighborhood
                 </p>
               </div>
-              <div className="h-[600px]">
-                <HeatMap points={heatPoints} />
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-[#EF4444]"></div>
-                  <span className="text-muted-foreground">Sidewalk Issues</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-[#FB923C]"></div>
-                  <span className="text-muted-foreground">Street Lights</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-[#3B82F6]"></div>
-                  <span className="text-muted-foreground">Playground</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-[#A855F7]"></div>
-                  <span className="text-muted-foreground">Other Issues</span>
-                </div>
-              </div>
-            </Card>
 
-            {/* Info Card */}
-            <Card className="p-6 bg-[#F5F3FF] border">
-              <h3 className="mb-3">How It Works</h3>
-              <div className="space-y-3">
-                {[1, 2, 3, 4].map((step) => (
-                  <div key={step} className="flex gap-3">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#E0CFFC] flex items-center justify-center text-[#7C3AED]">
-                      {step}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {[
+                  {
+                    icon: "🔍",
+                    title: "AI Micro-Project Generator",
+                    desc:
+                        "Scans local community data and suggests personalized micro-projects for students, built for class projects and civic engagement.",
+                  },
+                  {
+                    icon: "🛠️",
+                    title: "Neighborhood Repair AI",
+                    desc:
+                        "Residents snap issues; AI categorizes and geotags them into a repair heatmap to prioritize fixes.",
+                  },
+
+                ].map((f, i) => (
+                    <div
+                        key={i}
+                        className="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100"
+                    >
+                      <div className="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 text-xl mb-4 group-hover:scale-110 transition-transform">
+                        {f.icon}
+                      </div>
+                      <h3 className="text-lg font-semibold text-gray-900">{f.title}</h3>
+                      <p className="mt-2 text-gray-600">{f.desc}</p>
+                      {f.title === "AI Micro-Project Generator" && (
+                          <div className="mt-4">
+                            <Link
+                                href="/micro-projects"
+                                className="inline-flex items-center text-indigo-700 font-semibold hover:underline"
+                            >
+                              Try it now <span className="ml-1">→</span>
+                            </Link>
+                          </div>
+                      )}
                     </div>
-                    <div>
-                      <p className="text-muted-foreground">
-                        {step === 1
-                          ? "Snap a photo of the infrastructure issue"
-                          : step === 2
-                          ? "AI automatically categorizes and geotags the issue"
-                          : step === 3
-                          ? "Report is sent directly to city council or 311 system"
-                          : "Issues appear on the heatmap to prioritize repairs"}
-                      </p>
-                    </div>
-                  </div>
                 ))}
               </div>
             </Card>

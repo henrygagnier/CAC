@@ -1,32 +1,30 @@
-// src/app/api/micro-projects/list/route.js
-import dbConnect from "@/lib/mongodb";
+import { NextResponse } from "next/server";
+import connectDB from "@/lib/mongodb";
 import { getUserFromAuthHeader } from "@/lib/auth";
 import Project from "@/models/Project";
 
 export async function GET(req) {
     try {
+        await connectDB();
+
         const user = getUserFromAuthHeader(req);
         if (!user?.id) {
-            return new Response(JSON.stringify({ error: "Unauthorized" }), {
-                status: 401,
-                headers: { "Content-Type": "application/json" },
-            });
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
-        await dbConnect();
-        const items = await Project.find({ userId: user.id })
-            .sort({ createdAt: -1 })
-            .lean();
+        const items = await Project.find({ userId: user.id }).sort({ createdAt: -1 }).lean();
 
-        return new Response(JSON.stringify({ items }), {
-            status: 200,
-            headers: { "Content-Type": "application/json" },
+        return NextResponse.json({
+            items: items.map((d) => ({
+                _id: d._id.toString(),
+                city: d.city || "",
+                inputs: d.inputs || {},
+                project: d.project || {},
+                createdAt: d.createdAt,
+            })),
         });
-    } catch (e) {
-        console.error("LIST projects error:", e);
-        return new Response(JSON.stringify({ error: "Failed to list projects" }), {
-            status: 500,
-            headers: { "Content-Type": "application/json" },
-        });
+    } catch (err) {
+        console.error("LIST PROJECTS ERROR:", err);
+        return NextResponse.json({ error: "Failed to load" }, { status: 500 });
     }
 }
