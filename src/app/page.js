@@ -27,8 +27,7 @@ export default function Home() {
                     </h1>
                     <p className="mt-4 text-xl/8 text-indigo-100">
                       CivicAI Action Hub empowers students to transform community
-                      data into actionable projects, repair requests, and policy
-                      recommendations.
+                      data into actionable projects, and repair requests. We want to provide change with an ever-updating app.
                     </p>
                     <div className="mt-8 flex flex-col sm:flex-row gap-4">
                       <Link
@@ -90,30 +89,7 @@ export default function Home() {
                     desc:
                         "Residents snap issues; AI categorizes and geotags them into a repair heatmap to prioritize fixes.",
                   },
-                  {
-                    icon: "🤝",
-                    title: "Civic Volunteer Matchmaker",
-                    desc:
-                        "Matches volunteers’ skills to nonprofit projects or student cleanups, building a living local skills network.",
-                  },
-                  {
-                    icon: "🗺️",
-                    title: "Civic Climate Mapper",
-                    desc:
-                        "Visualizes 10–20 year climate projections for heat, flood, and air quality to guide resilience planning.",
-                  },
-                  {
-                    icon: "📝",
-                    title: "Council-Ready Reports",
-                    desc:
-                        "Auto-compiles outcomes into polished summaries and charts for school boards and city councils.",
-                  },
-                  {
-                    icon: "⚡",
-                    title: "Local Energy Optimizer",
-                    desc:
-                        "Analyzes household utility usage and recommends money-saving, CO₂-cutting behavior changes.",
-                  },
+
                 ].map((f, i) => (
                     <div
                         key={i}

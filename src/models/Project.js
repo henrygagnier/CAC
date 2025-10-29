@@ -1,26 +1,23 @@
-// src/models/Project.js
-import mongoose from "mongoose";
+import mongoose, { Schema, Types } from "mongoose";
 
-const ProjectSchema = new mongoose.Schema(
+const ProjectSchema = new Schema(
     {
-        userId: { type: String, required: true, index: true },
-        city: { type: String, default: "" },
-        // form inputs used to generate (city, interests, timeAvailable, etc.)
-        inputs: { type: Object, default: {} },
-        // one chosen micro-project object returned by the generator
+        userId: { type: Types.ObjectId, ref: "User", required: true },
+        city: String,
+        inputs: Schema.Types.Mixed, // stores your whole form (city, interests, etc.)
         project: {
-            title: { type: String, default: "" },
-            why_it_matters: { type: String, default: "" },
-            location_hint: { type: String, default: "" },
-            steps: { type: [String], default: [] },
-            materials: { type: [String], default: [] },
-            partners: { type: [String], default: [] },
+            title: String,
+            location_hint: String,
+            why_it_matters: String,
+            steps: [String],
+            materials: [String],
+            partners: [String],
             impact: {
-                metric: { type: String, default: "" },
-                target: { type: Number, default: 0 },
+                metric: String,
+                target: String,
             },
-            risks_safety: { type: [String], default: [] },
-            pitch: { type: String, default: "" },
+            risks_safety: [String],
+            pitch: String,
         },
     },
     { timestamps: true }

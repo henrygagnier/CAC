@@ -21,63 +21,11 @@ const Footer = () => {
 
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider">
-              Quick Links
-            </h3>
-            <ul className="mt-4 space-y-2">
-              <li>
-                <Link
-                  href="/features"
-                  className="text-gray-300 hover:text-white"
-                >
-                  Features
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-gray-300 hover:text-white">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/projects"
-                  className="text-gray-300 hover:text-white"
-                >
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-gray-300 hover:text-white"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider">
               Connect
             </h3>
             <ul className="mt-4 space-y-2">
               <li>
-                <a href="#" className="text-gray-300 hover:text-white">
-                  Twitter
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-300 hover:text-white">
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-300 hover:text-white">
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-300 hover:text-white">
+                <a href="https://github.com/henrygagnier/CAC" className="text-gray-300 hover:text-white">
                   GitHub
                 </a>
               </li>
@@ -90,20 +38,7 @@ const Footer = () => {
             &copy; {new Date().getFullYear()} CivicAI Action Hub. All rights
             reserved.
           </p>
-          <div className="mt-4 md:mt-0 flex space-x-6">
-            <Link
-              href="/privacy"
-              className="text-gray-300 hover:text-white text-sm"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="text-gray-300 hover:text-white text-sm"
-            >
-              Terms of Service
-            </Link>
-          </div>
+
         </div>
       </div>
     </footer>
