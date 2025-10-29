@@ -106,5 +106,9 @@ export default function RepairReportsList({ showTitle = true, bare = false }) {
 
   if (bare) return inner;
 
-  return <div className="border border-gray-200 bg-white p-8 rounded-2xl">{inner}</div>;
+  return (
+    <div className="border border-gray-200 bg-white p-8 rounded-2xl">
+      {inner}
+    </div>
+  );
 }
