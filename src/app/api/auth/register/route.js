@@ -1,87 +1,83 @@
-// src/app/api/auth/register/route.js
-export const runtime = "nodejs";
-
-import dbConnect from "@/lib/mongodb";
-import User from "@/models/User";
+import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
+import connectDB from "@/lib/mongodb";
+import User from "@/models/User";
+
 const JWT_SECRET =
-    process.env.JWT_SECRET || process.env.NEXT_PUBLIC_JWT_SECRET || "dev-secret";
+    process.env.JWT_SECRET ||
+    process.env.NEXT_PUBLIC_JWT_SECRET ||
+    "dev-secret"; // fallback for local dev (match lib/auth.js warning)
 
 export async function POST(req) {
-  try {
-    await dbConnect();
+    try {
+        // connect to Mongo
+        await connectDB();
 
-    const body = await req.json();
-    const { username, email, password, location } = body || {};
+        // read body
+        const { username, email, password, location } = await req.json();
 
-    if (!username || !email || !password) {
-      return new Response(
-          JSON.stringify({ error: "Username, email, and password are required" }),
-          { status: 400, headers: { "Content-Type": "application/json" } }
-      );
+        // basic validation
+        if (!username || !email || !password) {
+            return NextResponse.json(
+                { error: "Missing username, email, or password" },
+                { status: 400 }
+            );
+        }
+
+        // check if user exists already
+        const existing = await User.findOne({
+            $or: [{ email: email.toLowerCase().trim() }, { username: username.trim() }],
+        });
+
+        if (existing) {
+            return NextResponse.json(
+                { error: "Username or email already in use" },
+                { status: 400 }
+            );
+        }
+
+        // hash password
+        const passwordHash = await bcrypt.hash(password, 10);
+
+        // save user
+        const user = await User.create({
+            username: username.trim(),
+            email: email.toLowerCase().trim(),
+            passwordHash,
+            location: location || undefined,
+        });
+
+        // create JWT
+        const token = jwt.sign(
+            {
+                id: user._id.toString(),
+                email: user.email,
+                username: user.username,
+            },
+            JWT_SECRET,
+            { expiresIn: "7d" }
+        );
+
+        // send back token so frontend can localStorage.setItem("token", data.token)
+        return NextResponse.json(
+            {
+                token,
+                user: {
+                    id: user._id.toString(),
+                    username: user.username,
+                    email: user.email,
+                    location: user.location || null,
+                },
+            },
+            { status: 200 }
+        );
+    } catch (err) {
+        console.error("REGISTER ERROR:", err);
+        return NextResponse.json(
+            { error: "Registration failed" },
+            { status: 500 }
+        );
     }
-
-    const cleanUsername = String(username).trim();
-    const cleanEmail = String(email).toLowerCase().trim();
-
-    // Check uniqueness on username OR email
-    const existing = await User.findOne({
-      $or: [{ username: cleanUsername }, { email: cleanEmail }],
-    }).lean();
-
-    if (existing) {
-      const which =
-          existing.email?.toLowerCase() === cleanEmail ? "Email" : "Username";
-      return new Response(
-          JSON.stringify({ error: `${which} already in use` }),
-          { status: 409, headers: { "Content-Type": "application/json" } }
-      );
-    }
-
-    const passwordHash = await bcrypt.hash(password, 10);
-
-    const userDoc = await User.create({
-      username: cleanUsername,
-      email: cleanEmail,
-      passwordHash,
-      active: true, // ensure new users are active
-      location:
-          location &&
-          typeof location.lat === "number" &&
-          typeof location.lng === "number"
-              ? { lat: location.lat, lng: location.lng, updatedAt: new Date() }
-              : undefined,
-    });
-
-    const token = jwt.sign(
-        {
-          id: userDoc._id.toString(),
-          email: userDoc.email,
-          username: userDoc.username,
-        },
-        JWT_SECRET,
-        { expiresIn: "30d" }
-    );
-
-    return new Response(
-        JSON.stringify({
-          ok: true,
-          token,
-          user: {
-            id: userDoc._id.toString(),
-            username: userDoc.username,
-            email: userDoc.email,
-          },
-        }),
-        { status: 200, headers: { "Content-Type": "application/json" } }
-    );
-  } catch (err) {
-    console.error("REGISTER error:", err);
-    return new Response(JSON.stringify({ error: "Registration failed" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
 }
