@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button.tsx";
 import { Sparkles, BarChart3, MapPin, Zap } from "lucide-react";
 
 export default function LandingPage() {
