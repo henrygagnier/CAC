@@ -2,7 +2,8 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 
-const MapComponent = dynamic(() => import("./MapComponent"), { ssr: false });
+
+const MapComponent = dynamic(() => import("./MapComponent.tsx"), { ssr: false });
 const LocationPicker = dynamic(
   () => import("./LocationPicker").then((mod) => mod.LocationPicker),
   { ssr: false }

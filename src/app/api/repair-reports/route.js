@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import RepairReport from "../../../models/RepairReport";
 import connectDB from "../../../lib/mongodb";
 
+export const runtime = "nodejs";
+
 // GET handler - fetch reports
 export async function GET() {
   try {

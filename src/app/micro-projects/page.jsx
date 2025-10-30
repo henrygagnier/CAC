@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Sparkles } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 export default function MicroProjectsPage() {
   // ----- auth gate -----
@@ -230,6 +232,25 @@ export default function MicroProjectsPage() {
 
   return (
     <div className="min-h-screen bg-white text-gray-900">
+      <header className="sticky top-0 z-100000 border-b border-border bg-white shadow-sm">
+        <div className="container mx-auto flex items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-3">
+            <div className="rounded-lg bg-[#E0CFFC] p-2">
+              <Sparkles className="h-6 w-6 text-[#7C3AED]" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold">Microproject AI</h1>
+              <p className="text-sm text-muted-foreground">
+                Data-driven community project ideas
+              </p>
+            </div>
+          </div>
+          <Button variant="outline">
+            <MapPin className="mr-2 h-4 w-4" />
+            Rochester, NY
+          </Button>
+        </div>
+      </header>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
           {/* left */}

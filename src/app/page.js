@@ -3,17 +3,13 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sparkles, BarChart3, MapPin, Zap } from "lucide-react";
-import Navbar from "@/components/Navbar";
 
 export default function LandingPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      {/* Navbar */}
-      <Navbar />
-
+    <div className="min-h-screen bg-slate-50 text-gray-800 flex flex-col">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-indigo-700 via-violet-600 to-fuchsia-600 text-white">
-        <div className="max-w-7xl mx-auto px-6 py-24 sm:py-32 text-center">
+        <div className="container mx-auto px-6 py-24 sm:py-32 text-center">
           <h1 className="text-5xl md:text-6xl font-extrabold leading-tight">
             Empower Your Community with{" "}
             <span className="text-yellow-300">CivicAI</span>
@@ -42,7 +38,7 @@ export default function LandingPage() {
 
       {/* Features Section */}
       <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 text-center">
+        <div className="container mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold text-gray-900">
             How CivicAI Works
           </h2>
@@ -84,7 +80,7 @@ export default function LandingPage() {
 
       {/* Testimonials / Impact */}
       <section className="bg-gray-100 py-24">
-        <div className="max-w-6xl mx-auto px-6 text-center">
+        <div className="container mx-auto px-6 text-center max-w-6xl">
           <h2 className="text-3xl font-bold text-gray-900">Community Impact</h2>
           <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
             Real people, real data, real change.
@@ -122,7 +118,7 @@ export default function LandingPage() {
 
       {/* CTA Section */}
       <section className="py-24 bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white text-center">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="container mx-auto px-6 max-w-4xl">
           <h2 className="text-4xl font-bold mb-6">Join the CivicAI Movement</h2>
           <p className="text-indigo-100 mb-8 text-lg">
             Be part of a smarter, more connected community. Start mapping change
@@ -135,24 +131,6 @@ export default function LandingPage() {
           </Link>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300 py-10">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p>© {new Date().getFullYear()} CivicAI. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-white">
-              Privacy
-            </Link>
-            <Link href="/terms" className="hover:text-white">
-              Terms
-            </Link>
-            <Link href="/contact" className="hover:text-white">
-              Contact
-            </Link>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

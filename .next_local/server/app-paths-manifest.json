@@ -1,0 +1,20 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/api/auth/login/route": "app/api/auth/login/route.js",
+  "/api/auth/register/route": "app/api/auth/register/route.js",
+  "/api/community/signals/route": "app/api/community/signals/route.js",
+  "/api/micro-projects/generate/route": "app/api/micro-projects/generate/route.js",
+  "/api/micro-projects/list/route": "app/api/micro-projects/list/route.js",
+  "/api/micro-projects/save/route": "app/api/micro-projects/save/route.js",
+  "/api/repair-reports/heatmap/route": "app/api/repair-reports/heatmap/route.js",
+  "/api/repair-reports/route": "app/api/repair-reports/route.js",
+  "/api/reports/summary/route": "app/api/reports/summary/route.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/micro-projects/page": "app/micro-projects/page.js",
+  "/login/page": "app/login/page.js",
+  "/page": "app/page.js",
+  "/projects/page": "app/projects/page.js",
+  "/register/page": "app/register/page.js",
+  "/repair-dashboard/page": "app/repair-dashboard/page.js"
+}
